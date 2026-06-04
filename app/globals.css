@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-fraunces: "Fraunces";
+    --font-outfit: "Outfit";
+    --font-jetbrains: "JetBrains Mono";
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FEF9F2;
+    color: #1C1209;
+    font-family: var(--font-outfit), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  /* Prose styles for MDX content */
+  .prose {
+    max-width: 72ch;
+    color: #2E2318;
+    line-height: 1.8;
+  }
+
+  .prose h2 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-size: 1.625rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: #1C1209;
+    border-bottom: 2px solid #FAD9CE;
+    padding-bottom: 0.5rem;
+  }
+
+  .prose h3 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-size: 1.25rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: #2E2318;
+  }
+
+  .prose p {
+    margin-bottom: 1.25rem;
+  }
+
+  .prose ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 1.25rem;
+  }
+
+  .prose ul li {
+    padding-left: 1.5rem;
+    position: relative;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose ul li::before {
+    content: "•";
+    color: #B5451B;
+    font-weight: 700;
+    position: absolute;
+    left: 0;
+  }
+
+  .prose ol {
+    counter-reset: list-counter;
+    padding-left: 0;
+    margin-bottom: 1.25rem;
+  }
+
+  .prose ol li {
+    counter-increment: list-counter;
+    padding-left: 2rem;
+    position: relative;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose ol li::before {
+    content: counter(list-counter) ".";
+    color: #B5451B;
+    font-weight: 700;
+    position: absolute;
+    left: 0;
+  }
+
+  .prose strong {
+    font-weight: 700;
+    color: #1C1209;
+  }
+
+  .prose a {
+    color: #B5451B;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose a:hover {
+    color: #923515;
+  }
+
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .prose th {
+    background: #B5451B;
+    color: white;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-family: var(--font-outfit), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+  }
+
+  .prose td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #EDE5DA;
+    vertical-align: top;
+  }
+
+  .prose tr:nth-child(even) td {
+    background: #FDF3E4;
+  }
+
+  .prose blockquote {
+    border-left: 4px solid #B5451B;
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    background: #FDF3E4;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: #4A3B2C;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #FEF9F2;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #D4C4AD;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #B8A48A;
+  }
+}
